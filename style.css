@@ -1,0 +1,229 @@
+/* Aqui definimos los colores y fuentes que vamos a usar pa que todo sea mas facil */
+:root {
+    --primary-color: #00bcd4;
+    --secondary-color: #ff5722;
+    --background-color-initial: #000a20;
+    --background-color-sky: #87ceeb;
+    --background-color-space: #000000;
+    --text-color: #e0e0e0;
+    --font-family: 'Roboto Mono', monospace;
+    --rocket-color: #bdbdbd;
+    --flame-color: #ff9800;
+}
+
+body {
+    /* La fuente que escogimos arriba */
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+    /* Pa' que todo este centrado en la pantalla */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-color);
+    background-color: var(--background-color-initial);
+    /* Un degradado del cielo al espacio pa' que el fondo cambie */
+    background-image: linear-gradient(180deg, var(--background-color-sky) 0%, var(--background-color-initial) 70%);
+    background-size: 100% 200vh;
+    /* Pa' que el cambio de fondo sea suave */
+    transition: background-image 4s ease-in-out;
+    overflow: hidden;
+    position: relative;
+}
+
+/* El fondo que se activa cuando el cohete esta volando */
+body.launching {
+    background-image: linear-gradient(180deg, var(--background-color-space) 0%, var(--background-color-sky) 50%, var(--background-color-initial) 100%);
+    background-position: 0 100%;
+}
+
+.container {
+    text-align: center;
+    padding: 40px;
+    border-radius: 15px;
+    /* Un fondito medio transparente pa' que se vea el espacio */
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    z-index: 10;
+    position: relative;
+}
+
+h1#title {
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.countdown {
+    font-size: 8rem;
+    font-weight: 700;
+    margin: 20px 0;
+    color: var(--secondary-color);
+    /* Un resplandor pa' que el numero se vea arrecho */
+    text-shadow: 0 0 10px rgba(255, 87, 34, 0.8);
+}
+
+.status-message {
+    font-size: 1.2rem;
+    height: 30px;
+    opacity: 0.8;
+}
+
+/* El contenedor del cohete, al principio está abajo */
+.rocket-container {
+    width: 100px;
+    height: 300px;
+    position: absolute;
+    bottom: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    /* Pa' que el cohete suba suavemente */
+    transition: transform 4s linear, bottom 4s linear;
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* La forma del cohete, lo hacemos con CSS puro fucking video de yutu */
+.rocket {
+    width: 100%;
+    height: 100%;
+    background-color: var(--rocket-color);
+    border-radius: 50% 50% 0 0 / 100px 100px 0 0;
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* La punta del cohete */
+.rocket::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    background-color: var(--rocket-color);
+    border-radius: 50%;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* La llama que sale por abajo */
+.flame {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 80px;
+    background: radial-gradient(circle, var(--flame-color) 0%, rgba(255, 87, 34, 0.8) 50%, rgba(255, 0, 0, 0) 100%);
+    border-radius: 0 0 50% 50%;
+    /* La animación de la llama pa' que parezca que esta encendida */
+    animation: pulse 0.5s infinite alternate;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* La animación que hace la llama como si estuviera encendiendose y apagandose */
+@keyframes pulse {
+    from { transform: translateX(-50%) scaleY(1); }
+    to { transform: translateX(-50%) scaleY(1.2); }
+}
+
+/* Cuando el cohete esta volando */
+.rocket.flying {
+    transform: translateX(-50%) scale(0.8);
+}
+
+/* Cuando el cohete esta volando la llama se enciende */
+.rocket.flying .flame {
+    opacity: 1;
+}
+
+/* La animación de la explosión */
+.rocket.explosion {
+    animation: explosion 0.6s ease-out forwards;
+}
+
+@keyframes explosion {
+    0% { transform: translateX(-50%) scale(1); opacity: 1; }
+    50% { transform: translateX(-50%) scale(2); opacity: 0.5; }
+    100% { transform: translateX(-50%) scale(3); opacity: 0; }
+}
+
+.controls {
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    /* Pa' que los botones cambien de color y se muevan suavecito */
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* El botón de empezar */
+.start-btn {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+/* Cuando le pasas el mouse por encima al boton de empezar */
+.start-btn:hover {
+    background-color: #00a4b8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* El boton de reiniciar */
+.reset-btn {
+    background-color: var(--secondary-color);
+    color: #fff;
+}
+
+/* Cuando le pasas el mouse por encima al boton de reiniciar */
+.reset-btn:hover {
+    background-color: #e64a19;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Pa' esconder vainas que no queremos ver al principio */
+.hidden {
+    display: none;
+}
+
+/* El mensaje de que la vaina salio mal */
+.result-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.7);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 87, 34, 0.5);
+    z-index: 20;
+}
+
+.result-message img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.result-message h2 {
+    color: var(--secondary-color);
+    text-shadow: 0 0 5px var(--secondary-color);
+}
