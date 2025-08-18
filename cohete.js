@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const body = document.body;
 
     let countdownInterval;
-    let timer = 10;
+    let timer = 4;
     const initialRocketPosition = 'bottom: -150px;';
 
     // Esta es la funcion empieza el despegue
@@ -103,4 +103,5 @@ document.addEventListener('DOMContentLoaded', () => {
     // Ponemos a los botones a funcionar
     startButton.addEventListener('click', startLaunch);
     resetButton.addEventListener('click', resetMission);
+
 });
